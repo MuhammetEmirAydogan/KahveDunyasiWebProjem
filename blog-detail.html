@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Detay - Kahve Dünyası</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+        /* Specific styles for blog detail to ensure readability */
+        .blog-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .blog-detail-container {
+            flex: 2.5;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .blog-sidebar {
+            flex: 1;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 100px;
+        }
+
+        .blog-sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .sidebar-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1.2rem;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            padding: 0.8rem;
+            border-radius: 12px;
+            border: 1px solid transparent;
+        }
+
+        .sidebar-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-item:hover {
+            background-color: #fcfcfc;
+            border-color: #eee;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .sidebar-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-item-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .sidebar-item-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            transition: color 0.2s;
+        }
+
+        .sidebar-item:hover .sidebar-item-title {
+            color: var(--accent-color);
+        }
+
+        .sidebar-item-date {
+            font-size: 0.75rem;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .blog-detail-header {
+            text-align: left;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 2rem;
+        }
+
+        .blog-detail-meta {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(199, 161, 122, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .blog-detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .blog-detail-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .blog-detail-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #444;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .blog-detail-content p {
+            margin-bottom: 2rem;
+        }
+
+        .blog-detail-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-detail-content ul {
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+
+        .blog-detail-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .back-to-blog {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 3rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 30px;
+        }
+
+        .back-to-blog:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .blog-wrapper {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .blog-sidebar {
+                width: 100%;
+                position: static;
+                margin-top: 2rem;
+            }
+
+            .blog-detail-title {
+                font-size: 2rem;
+            }
+
+            .blog-detail-container {
+                padding: 1.5rem;
+            }
+
+            .blog-detail-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span>Kahve Dünyası</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="menu.html">Menü</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="videolar.html">Videolar</a></li>
+                <li><a href="yorumlar.html">Yorumlar</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+            <a href="#" class="cart-icon" id="cartBtn" aria-label="Sepet">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7-2h7a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5.8L5 3H2v2h2.2l3.6 13a2 2 0 0 0 2 2z">
+                    </path>
+                </svg>
+                <span class="cart-count">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <div class="blog-wrapper">
+        <main class="blog-detail-container">
+            <a href="blog.html" class="back-to-blog"
+                style="margin-top: 0; margin-bottom: 2rem; border: none; padding-left: 0;">← Listeye Dön</a>
+            <!-- Content will be injected via JS -->
+            <div id="blogDetailContent">
+                <!-- Loading state -->
+                <p style="text-align: center;">Yükleniyor...</p>
+            </div>
+            <!-- Duplicate Back button at bottom removed/styled -->
+        </main>
+
+        <aside class="blog-sidebar">
+            <h3>Okumaya Devam Et</h3>
+            <div id="blogSidebarContent">
+                <!-- Sidebar content will be injected via JS -->
+                <p>Yükleniyor...</p>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Kahve Dünyası</h3>
+                <p>En taze çekirdekleriyle güne başlayın. Sıcak bir mola için en doğru adres.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hızlı Linkler</h3>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="menu.html">Menü</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="galeri.html">Galeri</a></li>
+                    <li><a href="videolar.html">Videolar</a></li>
+                <li><a href="yorumlar.html">Yorumlar</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>İletişim</h3>
+                <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Kahve Sokak, No: 12/A, Beşiktaş, İstanbul</p>
+                <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (0212) 123 45 67</p>
+                <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> merhaba@kahvedunyasi.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Sosyal Medya</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">Facebook</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                    <a href="#" aria-label="Twitter">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Kahve Dükkanı. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    <a href="https://wa.me/902121234567?text=Merhaba,%20Kahve%20Dünyası%20hakkında%20bilgi%20almak%20istiyorum."
+        class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişime geç">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

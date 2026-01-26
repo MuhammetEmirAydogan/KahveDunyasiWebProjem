@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Taze çekilmiş kahvelerden ev yapımı tatlılara , Kahve Dükkanı'nın zengin lezzet menüsünü keşfedin.">
+    <meta name="description"
+        content="Taze çekilmiş kahvelerden ev yapımı tatlılara , Kahve Dükkanı'nın zengin lezzet menüsünü keşfedin.">
     <title>Kahve Dükkanı - Menümüz </title>
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -19,94 +20,179 @@
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="hakkimizda.html">Hakkımızda</a></li>
                 <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="videolar.html">Videolar</a></li>
+                <li><a href="yorumlar.html">Yorumlar</a></li>
                 <li><a href="iletisim.html">İletişim</a></li>
             </ul>
+            <a href="#" class="cart-icon" id="cartBtn" aria-label="Sepet">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7-2h7a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5.8L5 3H2v2h2.2l3.6 13a2 2 0 0 0 2 2z">
+                    </path>
+                </svg>
+                <span class="cart-count">0</span>
+            </a>
         </nav>
     </header>
-<main class="container">
-    <h1 class="page-title">Lezzet Dolu Menümüz</h1>
-    <p class="page-intro">Taze çekilmiş kahve çekirdikleri ve günlük hazırlanan atıştırmalıklarla gününüze lezzet katın.</p>
-    <section class="menu-category" id="popular">
-        <h2>Sıcak Kahveler</h2>
-        <div class="menu-grid">
-            <div class="menu-item">
-                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Köpüklü bir fincan Cappuccino">
-                <h3>Cappuccino</h3>
-                <p>Espresso, sıcak süt ve süt köpüğünün eşsiz uyumu.</p>
-                <span class="price">35 TL</span>
+    <main class="container">
+        <h1 class="page-title">Lezzet Dolu Menümüz</h1>
+        <p class="page-intro">Taze çekilmiş kahve çekirdikleri ve günlük hazırlanan atıştırmalıklarla gününüze lezzet
+            katın.</p>
+        <section class="menu-category" id="popular">
+            <h2>Sıcak Kahveler</h2>
+            <div class="menu-grid">
+                <div class="menu-item" data-id="1"
+                    data-desc="Espresso, sıcak süt ve süt köpüğünün eşsiz uyumu. İtalyan klasiği.">
+                    <img src="images/cappuccino.jpg" alt="Köpüklü bir fincan Cappuccino">
+                    <h3>Cappuccino</h3>
+                    <p>Espresso, sıcak süt ve süt köpüğünün eşsiz uyumu.</p>
+                    <span class="price">35 TL</span>
+                </div>
+                <div class="menu-item" data-id="2"
+                    data-desc="Bol sütlü ve yumuşak içimli bir klasik. Günün her saati için ideal.">
+                    <img src="images/latte.jpg" alt="Bir bardak Latte">
+                    <h3>Latte</h3>
+                    <p>Bol sütlü ve yumuşak içimli bir klasik.</p>
+                    <span class="price">35 TL</span>
+                </div>
+                <div class="menu-item" data-id="3"
+                    data-desc="Geleneksel lezzet, bol köpüklü. Yanında lokum ile servis edilir.">
+                    <img src="images/turkish_coffee.jpg" alt="Bol köpüklü Türk Kahvesi">
+                    <h3>Türk Kahvesi</h3>
+                    <p>Geleneksel lezzet, bol köpüklü.</p>
+                    <span class="price">30 TL</span>
+                </div>
+                <div class="menu-item" data-id="4"
+                    data-desc="Sıcak su ile seyreltilmiş yoğun Espresso lezzeti. Sert severler için.">
+                    <img src="images/americano.jpg" alt="Sıcak Americano">
+                    <h3>Americano</h3>
+                    <p>Espresso ve sıcak suyun mükemmel dengesi.</p>
+                    <span class="price">32 TL</span>
+                </div>
+                <div class="menu-item" data-id="5" data-desc="Espresso, sıcak çikolata ve sütün tatlı buluşması.">
+                    <img src="images/mocha.jpg" alt="Kremalı Mocha">
+                    <h3>Mocha</h3>
+                    <p>Çikolata ve kahve severlerin vazgeçilmezi.</p>
+                    <span class="price">40 TL</span>
+                </div>
+                <div class="menu-item" data-id="6"
+                    data-desc="Özel çekirdeklerden demlenmiş yumuşak içimli filtre kahve.">
+                    <img src="images/filter_coffee.jpg" alt="Taze Filtre Kahve">
+                    <h3>Filtre Kahve</h3>
+                    <p>Günün her anı taze demlenmiş.</p>
+                    <span class="price">28 TL</span>
+                </div>
             </div>
-            <div class="menu-item">
-                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bir bardak Latte">
-                <h3>Latte</h3>
-                <p>Bol sütlü ve yumuşak içimli bir klasik.</p>
-                <span class="price">35 TL</span>
-            </div>
-            <div class="menu-item">
-                <img src="https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bol köpüklü Türk Kahvesi">
-                <h3>Türk Kahvesi</h3>
-                <p>Geleneksel lezzet, bol köpüklü.</p>
-                <span class="price">30 TL</span>
-            </div>
-        </div>
-    </section>
-    <section class="menu-category">
-        <h2>Tatlılar</h2>
-        <div class="menu-grid">
-            <div class="menu-item">
-                <img src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bir dilim limonlu Cheesecake">
-                <h3>Limonlu Cheesecake</h3>
-                <p>Taze ve ferahlatıcı, ev yapımı lezzet.</p>
-                <span class="price">45 TL</span>
-            </div>
-            <div class="menu-item">
-                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bir adet ıslak Brownie">
-                <h3>Islak Brownie</h3>
-                <p>Yoğun çikolatalı, yanında bir top dondurma ile.</p>
-                <span class="price">50 TL</span>
-            </div>
-        </div>
-    </section>
-</main>
-<footer>
-    <div class="footer-content">
-        <div class="footer-section">
-            <h3>Kahve Dünyası</h3>
-            <p>En taze çekirdekleriyle güne başlayın. Sıcak bir mola için en doğru adres.</p>
-        </div>
-        <div class="footer-section">
-            <h3>Hızlı Linkler</h3>
-            <ul>
-                <li><a href="index.html">Ana Sayfa</a></li>
-                <li><a href="menu.html">Menü</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="hakkimizda.html">Hakkımızda</a></li>
-                <li><a href="galeri.html">Galeri</a></li>
-                <li><a href="iletisim.html">İletişim</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h3>İletişim</h3>
-            <p>📍 Kahve Sokak, No: 12/A, Beşiktaş, İstanbul</p>
-            <p>📞 (0212) 123 45 67</p>
-            <p>✉️ merhaba@kahvedunyasi.com</p>
-        </div>
-        <div class="footer-section">
-            <h3>Sosyal Medya</h3>
-            <div class="social-links">
-                <a href="#" aria-label="Facebook">Facebook</a>
-                <a href="#" aria-label="Instagram">Instagram</a>
-                <a href="#" aria-label="Twitter">Twitter</a>
+        </section>
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-body">
+                    <img id="modalImage" src="" alt="">
+                    <div class="modal-info">
+                        <h2 id="modalTitle"></h2>
+                        <p id="modalDesc"></p>
+                        <span id="modalPrice" class="modal-price"></span>
+                        <button class="add-to-cart-btn">Sepete Ekle</button>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2025 Kahve Dükkanı. Tüm hakları saklıdır.</p>
-    </div>
-</footer>
-<a href="https://wa.me/902121234567?text=Merhaba,%20Kahve%20Dünyası%20hakkında%20bilgi%20almak%20istiyorum." class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişime geç">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-    </svg>
-</a>
+        <section class="menu-category">
+            <h2>Tatlılar</h2>
+            <div class="menu-grid">
+                <div class="menu-item" data-id="10"
+                    data-desc="Taze limon sosu ve hafif kremasıyla servis edilen ev yapımı Cheesecake.">
+                    <img src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Bir dilim limonlu Cheesecake">
+                    <h3>Limonlu Cheesecake</h3>
+                    <p>Taze ve ferahlatıcı, ev yapımı lezzet.</p>
+                    <span class="price">45 TL</span>
+                </div>
+                <div class="menu-item" data-id="11"
+                    data-desc="Yoğun Belçika çikolatası ile hazırlanan ve dondurma ile sunulan sıcak Brownie.">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Bir adet ıslak Brownie">
+                    <h3>Islak Brownie</h3>
+                    <p>Yoğun çikolatalı, yanında bir top dondurma ile.</p>
+                    <span class="price">50 TL</span>
+                </div>
+                <div class="menu-item" data-id="12"
+                    data-desc="Espresso ile ıslatılmış kedi dili ve özel mascarpone kremasıyla hazırlanan İtalyan tatlısı.">
+                    <img src="images/tiramisu.jpg" alt="Dilim Tiramisu">
+                    <h3>Tiramisu</h3>
+                    <p>Espresso aromalı efsane İtalyan tatlısı. (Görsel Temsilidir)</p>
+                    <span class="price">48 TL</span>
+                </div>
+                <div class="menu-item" data-id="13"
+                    data-desc="Muz, bebe bisküvisi ve özel muhallebisiyle hazırlanan hafif tatlı.">
+                    <img src="images/magnolia.jpg" alt="Magnolia">
+                    <h3>Magnolia</h3>
+                    <p>Muzlu ve bisküvili hafif sütlü tatlı.</p>
+                    <span class="price">40 TL</span>
+                </div>
+                <div class="menu-item" data-id="15" data-desc="Sıcak ve akışkan çikolatalı sufle, pudra şekeri ile.">
+                    <img src="images/sufle.jpg" alt="Çikolatalı Sufle">
+                    <h3>Sufle</h3>
+                    <p>Akışkan çikolatalı sıcak lezzet.</p>
+                    <span class="price">52 TL</span>
+                </div>
+                <div class="menu-item" data-id="14" data-desc="Bol çikolata parçacıklı, içi yumuşacık dev kurabiye.">
+                    <img src="images/cookie.jpg" alt="Çikolatalı Cookie">
+                    <h3>Cookie</h3>
+                    <p>Dev çikolata parçacıklı yumuşak kurabiye.</p>
+                    <span class="price">25 TL</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Kahve Dünyası</h3>
+                <p>En taze çekirdekleriyle güne başlayın. Sıcak bir mola için en doğru adres.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hızlı Linkler</h3>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="menu.html">Menü</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="galeri.html">Galeri</a></li>
+                    <li><a href="videolar.html">Videolar</a></li>
+                    <li><a href="yorumlar.html">Yorumlar</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>İletişim</h3>
+                <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Kahve Sokak, No: 12/A, Beşiktaş, İstanbul</p>
+                <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (0212) 123 45 67</p>
+                <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> merhaba@kahvedunyasi.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Sosyal Medya</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">Facebook</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                    <a href="#" aria-label="Twitter">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Kahve Dükkanı. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    <a href="https://wa.me/902121234567?text=Merhaba,%20Kahve%20Dünyası%20hakkında%20bilgi%20almak%20istiyorum."
+        class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişime geç">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+    </a>
+
+    <script src="js/script.js"></script>
 </body>
+
 </html>
